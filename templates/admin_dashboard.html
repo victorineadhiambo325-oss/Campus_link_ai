@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Campus Link AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, <strong>{{ user.full_name }}</strong> ({{ user.email }})</p>
+    <ul>
+        <li>Manage registered users and roles</li>
+        <li>Post and verify campus opportunities</li>
+        <li>Monitor Campus Link AI system activity</li>
+    </ul>
+    <p><a href="/login">Switch Account</a> | <a href="/">Logout / Home</a></p>
+</body>
+</html>

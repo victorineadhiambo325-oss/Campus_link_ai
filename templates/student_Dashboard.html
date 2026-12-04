@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Campus Link AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h2>Welcome, {{ user.full_name }}</h2>
+    <p>Email: {{ user.email }} | Role: {{ user.role }}</p>
+
+    <ul>
+        <li>View available attachments &amp; campus opportunities</li>
+        <li>Track your AI skill matches</li>
+        <li>Update your student profile</li>
+    </ul>
+
+    <p>
+        <a href="/login">Switch Account</a> |
+        <a href="/logout">Logout</a> |
+        <a href="/">Home</a>
+    </p>
+
+    <h3>Recommended Lecturers</h3>
+    {% if matches %}
+        <ul>
+            {% for match in matches %}
+                <li>
+                    <strong>{{ match.full_name }}</strong> ({{ match.email }}) —
+                    <strong>{{ match.score }}% Match</strong><br>
+                    <small>{{ match.reason }}</small>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No lecturer recommendations available right now.</p>
+    {% endif %}
+
+    <h3>Available Campus Opportunities</h3>
+    {% if opportunities %}
+        <ul>
+            {% for opp in opportunities %}
+                <li>
+                    <strong>{{ opp.title }}</strong> ({{ opp.department }}) —
+                    <strong>{{ opp.match_score }}% Match</strong><br>
+                    <small>{{ opp.match_reason }}</small><br>
+                    {{ opp.description }}<br>
+                    <small>Posted by: {{ opp.posted_by }}</small><br>
+                    {% if opp.opportunity_id in applied_opportunity_ids %}
+                        <span><em>Already Applied</em></span>
+                    {% else %}
+                        <form method="POST" action="/apply/{{ opp.opportunity_id }}" style="display:inline;">
+                            <button type="submit">Apply</button>
+                        </form>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No campus opportunities posted yet.</p>
+    {% endif %}
+
+    <h3>My Applications</h3>
+    {% if my_applications %}
+        <ul>
+            {% for app in my_applications %}
+                <li>
+                    <strong>{{ app.title }}</strong> ({{ app.department }}) —
+                    Status: <span class="badge badge-{{ (app.status or 'Pending')|lower }}">{{ app.status }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You haven't applied to any opportunities yet.</p>
+    {% endif %}
+</body>
+</html>

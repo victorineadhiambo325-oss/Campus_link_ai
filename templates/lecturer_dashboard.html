@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturer Dashboard - Campus Link AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Lecturer Dashboard</h1>
+    <p>Welcome, <strong>{{ user.full_name }}</strong> ({{ user.email }})</p>
+    <ul>
+        <li>Review student attachment progress</li>
+        <li>Recommend students for industry opportunities</li>
+        <li>Manage academic supervision</li>
+    </ul>
+    <p><a href="/login">Switch Account</a> | <a href="/">Logout / Home</a></p>
+    <h3>Post a New Campus Opportunity</h3>
+    <form method="POST" action="/post-opportunity">
+        <label>Title:</label><br>
+        <input type="text" name="title" placeholder="e.g., Web Development Attachment" required><br><br>
+
+        <label>Department:</label><br>
+        <input type="text" name="department" placeholder="e.g., Computer Science" required><br><br>
+
+        <label>Description:</label><br>
+        <input type="text" name="description" placeholder="Brief summary of requirements" required><br><br>
+
+        <button type="submit">Post Opportunity</button>
+    </form>
+    <h3>Student Applications</h3>
+    {% if applications %}
+        <ul>
+            {% for app in applications %}
+                <li>
+                    <strong>{{ app.student_name }}</strong> ({{ app.student_email }}) —
+                      Applied for <strong>{{ app.opportunity_title }}</strong> ({{ app.department }}) —
+                    Status: <span class="badge badge-{{ (app.status or 'Pending')|lower }}">{{ app.status }}</span>
+                    <form method="POST" action="/update-application/{{ app.application_id }}" style="display:inline;">
+                        <input type="hidden" name="status" value="Approved">
+                        <button type="submit">Approve</button>
+                    </form>
+                    <form method="POST" action="/update-application/{{ app.application_id }}" style="display:inline;">
+                        <input type="hidden" name="status" value="Rejected">
+                        <button type="submit">Reject</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No student applications yet.</p>
+    {% endif %}
+</body>
+</html>
